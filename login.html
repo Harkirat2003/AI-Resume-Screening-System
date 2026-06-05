@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-info">
+    <span class="badge">Secure Login</span>
+    <h1>Welcome back</h1>
+    <p>Login as HR or Candidate. Admin account is available only for project management.</p>
+    <div class="demo-box">Admin Demo: <b>admin@gmail.com</b> / <b>admin123</b></div>
+  </div>
+  <div class="form-card narrow glass">
+    <h2>Login</h2>
+    <form method="POST">
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="Enter email">
+      <label>Password</label>
+      <input type="password" name="password" required placeholder="Enter password">
+      <button class="btn full" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

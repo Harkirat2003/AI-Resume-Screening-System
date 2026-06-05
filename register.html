@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-info">
+    <span class="badge">Join Platform</span>
+    <h1>Create your account</h1>
+    <p>Register as HR to screen candidates or as Candidate to check resume shortlisting status.</p>
+  </div>
+  <div class="form-card narrow glass">
+    <h2>Create Account</h2>
+    <form method="POST">
+      <label>Name</label>
+      <input type="text" name="name" required placeholder="Enter full name">
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="Enter email address">
+      <label>Password</label>
+      <input type="password" name="password" required minlength="4" placeholder="Create password">
+      <label>Role</label>
+      <select name="role">
+        <option value="candidate">Candidate</option>
+        <option value="hr">HR</option>
+      </select>
+      <button class="btn full" type="submit">Register</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

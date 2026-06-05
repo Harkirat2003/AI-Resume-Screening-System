@@ -1,0 +1,16 @@
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>Candidate</th><th>Role</th><th>Exp</th><th>AI Score</th><th>Prediction</th><th>Confidence</th><th>Date</th></tr></thead>
+  <tbody>
+  {% for r in recent %}
+    <tr>
+      <td>{{ r.id }}</td><td>{{ r.candidate_name }}</td><td>{{ r.job_role }}</td><td>{{ r.experience_years }}</td><td>{{ r.ai_score }}</td>
+      <td><span class="pill {{ 'selected' if r.prediction == 'Selected' else 'rejected' }}">{{ r.prediction }}</span></td>
+      <td>{{ r.confidence }}%</td><td>{{ r.created_at.strftime('%d-%m-%Y') }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="muted center">No records found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>

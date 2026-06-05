@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="result-card {{ 'ok' if record.prediction == 'Selected' else 'bad' }} glass">
+  <span class="badge">Prediction Result</span>
+  <h1>{{ record.prediction }}</h1>
+  <p class="confidence">Confidence: <strong>{{ record.confidence }}%</strong></p>
+  <div class="result-grid">
+    <p><strong>Candidate</strong><span>{{ record.candidate_name }}</span></p>
+    <p><strong>Job Role</strong><span>{{ record.job_role }}</span></p>
+    <p><strong>Skills</strong><span>{{ record.skills }}</span></p>
+  </div>
+  <div class="actions"><a class="btn" href="{{ url_for('predict') }}">Predict Again</a><a class="btn btn-outline" href="{{ url_for('history') }}">View History</a></div>
+</div>
+{% endblock %}

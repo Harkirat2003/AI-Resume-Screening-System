@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide glass">
+  <div class="form-title">
+    <span class="badge">AI Screening Form</span>
+    <h2>Candidate Resume Details</h2>
+    <p>Fill the details below to predict whether the candidate should be selected or rejected.</p>
+  </div>
+  <form method="POST" class="two-col">
+    <div><label>Candidate Name</label><input type="text" name="candidate_name" required placeholder="e.g. Rahul Sharma"></div>
+    <div><label>Skills</label><select name="skills" required>{% for x in options.skills %}<option value="{{x}}">{{x}}</option>{% endfor %}</select></div>
+    <div><label>Experience (Years)</label><input type="number" name="experience_years" min="0" max="40" required placeholder="e.g. 3"></div>
+    <div><label>Education</label><select name="education" required>{% for x in options.education %}<option value="{{x}}">{{x}}</option>{% endfor %}</select></div>
+    <div><label>Certifications</label><select name="certifications" required>{% for x in options.certifications %}<option value="{{x}}">{{x}}</option>{% endfor %}</select></div>
+    <div><label>Job Role</label><select name="job_role" required>{% for x in options.job_roles %}<option value="{{x}}">{{x}}</option>{% endfor %}</select></div>
+    <div><label>Salary Expectation ($)</label><input type="number" name="salary_expectation" min="0" required placeholder="e.g. 60000"></div>
+    <div><label>Projects Count</label><input type="number" name="projects_count" min="0" max="50" required placeholder="e.g. 5"></div>
+    <div><label>AI Score (0-100)</label><input type="number" name="ai_score" min="0" max="100" required placeholder="e.g. 82"></div>
+    <button class="btn full span-2" type="submit">Predict Candidate Status</button>
+  </form>
+</div>
+{% endblock %}

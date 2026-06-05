@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+  <div><span class="badge">Admin Panel</span><h2>Admin Dashboard</h2></div>
+  <a class="btn" href="{{ url_for('predict') }}">New Screening</a>
+</div>
+<div class="grid stats">
+  <div class="stat"><h3>{{ users_count }}</h3><p>Total Users</p></div>
+  <div class="stat"><h3>{{ total_predictions }}</h3><p>Total Predictions</p></div>
+  <div class="stat selected"><h3>{{ selected }}</h3><p>Selected</p></div>
+  <div class="stat rejected"><h3>{{ rejected }}</h3><p>Rejected</p></div>
+</div>
+<h3>Recent Predictions</h3>
+{% include 'table_predictions.html' with context %}
+{% endblock %}

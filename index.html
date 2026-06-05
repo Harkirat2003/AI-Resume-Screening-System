@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="badge">Machine Learning Classification Project</span>
+    <h1>Smart AI Resume Screening System</h1>
+    <p>Automatically shortlist candidates using skills, experience, education, certifications, projects, salary expectation and AI score.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('login') }}">Login Now</a>
+      <a class="btn btn-outline" href="{{ url_for('register') }}">Create Account</a>
+    </div>
+    <div class="mini-stats">
+      <div><strong>ML</strong><span>Random Forest</span></div>
+      <div><strong>2</strong><span>HR & Candidate Roles</span></div>
+      <div><strong>DB</strong><span>MySQL / SQLite</span></div>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-top">
+      <span></span><span></span><span></span>
+    </div>
+    <h3>Project Highlights</h3>
+    <div class="feature-list">
+      <div>✅ HR and Candidate login system</div>
+      <div>✅ Selected / Rejected prediction</div>
+      <div>✅ Attractive dashboard and history</div>
+      <div>✅ Prediction saved in database</div>
+      <div>✅ MySQL support with SQLite fallback</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
